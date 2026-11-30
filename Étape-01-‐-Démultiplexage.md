@@ -1,6 +1,6 @@
 # Étape 1 : démultiplexage (sabre)
 
-Les lectures de tous les échantillons sont séquencées ensemble. Chacune commence par le barcode de son échantillon. sabre lit ce barcode, l'enlève de la lecture et place la lecture dans le fichier de l'échantillon correspondant.
+Les lectures de tous les échantillons sont séquencées ensemble. L'outil sabre lit le barcode associé à chaque lecture de séquençage et regroupe les lectures ayant le même barcode dans un même fichier, c'est le démultiplexage.
 
 **Outil :** sabre (mode `se`, lectures *single-end*)
 **Entrées :** `data/raw/<RUN>.fq.gz` et `data/barcode/<RUN>.txt`
