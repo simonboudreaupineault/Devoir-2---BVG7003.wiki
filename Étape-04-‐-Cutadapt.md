@@ -4,6 +4,8 @@ Retirer de chaque lecture ce qui ne vient pas du génome (adaptateur) et les bas
 
 - **Outil :** cutadapt
 - **Entrée :** `results/02_phred33/<ECHANTILLON>.fq`
+***
+
 - **Sorties :**
 - `results/04_cutadapt/<ECHANTILLON>.fq` (lectures nettoyées)
 - `results/04_cutadapt/rejetes/` (échantillons retirés, s'il y en a)
