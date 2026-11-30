@@ -14,4 +14,4 @@
 
 **Référence**
 - [[Paramètres|Parametres]]
-- [[Dépannage|Depannage]]
+- [[Dépannage|Dépannage]]
