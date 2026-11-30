@@ -1,5 +1,3 @@
-**[[Accueil|Home]]**
-
 **Étapes**
 - [[0. Génome de référence|Etape-00-Genome-de-reference]]
 - [[1. Démultiplexage|Etape-01-Demultiplexage]]
