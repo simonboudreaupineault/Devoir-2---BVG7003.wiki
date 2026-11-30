@@ -4,7 +4,7 @@
 - [[0. Génome de référence|Étape 00 ‐ Génome de référence]]
 - [[1. Démultiplexage|Étape 01 ‐ Démultiplexage]]
 - [[2. Phred+33|Étape 02 ‐ Conversion Phred33]]
-- [[3 et 5. Contrôle de qualité|Etapes-03-05-Controle-qualite]]
+- [[3 et 5. Contrôle de qualité|Étapes 03 et 05 ‐ Contrôle qualité]]
 - [[4. cutadapt|Etape-04-Cutadapt]]
 - [[6. Alignement|Etape-06-Alignement]]
 - [[7. Filtrage des alignements|Etape-07-Filtrage-alignements]]
