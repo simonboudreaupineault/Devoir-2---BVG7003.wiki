@@ -2,10 +2,10 @@
 
 Les lectures de tous les échantillons sont séquencées ensemble. L'outil sabre lit le barcode associé à chaque lecture de séquençage et regroupe les lectures ayant le même barcode dans un même fichier, c'est le démultiplexage.
 
-**Outil :** sabre (mode `se`, lectures *single-end*)
-**Entrées :** `data/raw/<RUN>.fq.gz` et `data/barcode/<RUN>.txt`
-**Sorties :** `results/01_demultiplex/` (un FASTQ par échantillon, plus `unknown_<RUN>.fastq`)
-**Journaux :** `logs/01_sabre/<RUN>.log`
+- **Outil :** sabre (mode `se`, lectures *single-end*)
+- **Entrées :** `data/raw/<RUN>.fq.gz` et `data/barcode/<RUN>.txt`
+- **Sorties :** `results/01_demultiplex/` (un FASTQ par échantillon, plus `unknown_<RUN>.fastq`)
+- **Journaux :** `logs/01_sabre/<RUN>.log`
 
 ## Actions
 - Pour chaque fichier brut, sabre utilise le fichier de barcodes du même nom (`FC20150701_1.fq.gz` → `FC20150701_1.txt`).
