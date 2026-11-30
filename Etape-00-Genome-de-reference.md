@@ -1,12 +1,8 @@
 # Étape 0 : préparation du génome de référence
-
-**Outils :** python3 (numpy), samtools, bwa
-
-**Entrée :** `data/refgenome/` (le génome FASTA, ou seulement son index BWA)
-
-**Sorties :** dans `data/refgenome/`, le FASTA, son index `.fai` et l'index BWA (`.amb`, `.ann`, `.bwt`, `.pac`, `.sa`)
-
-**Journaux :** `logs/00_refgenome/`
+- **Outils :** python3 (numpy), samtools, bwa
+- **Entrée :** `data/refgenome/` (le génome FASTA, ou seulement son index BWA)
+- **Sorties :** dans `data/refgenome/`, le FASTA, son index `.fai` et l'index BWA (`.amb`, `.ann`, `.bwt`, `.pac`, `.sa`)
+- **Journaux :** `logs/00_refgenome/`
 
 ## Rôle
 Le génome de référence est nécessaire à l'alignement (étape 6), à l'appel de variants (étape 8) et à l'annotation (étape 10). Cette étape s'assure que tous les fichiers dont ces étapes ont besoin existent.
