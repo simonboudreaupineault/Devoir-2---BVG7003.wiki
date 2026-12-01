@@ -6,7 +6,7 @@
 - [[2. Phred+33|Étape 02 ‐ Conversion Phred33]]
 - [[3 et 5. Contrôle de qualité|Étapes 03 et 05 ‐ Contrôle qualité]]
 - [[4. cutadapt|Étape 04 ‐ Cutadapt]]
-- [[6. Alignement|Etape-06-Alignement]]
+- [[6. Alignement|Étape 06 ‐ Alignement]]
 - [[7. Filtrage des alignements|Etape-07-Filtrage-alignements]]
 - [[8. Appel des variants|Etape-08-Appel-variants]]
 - [[9. Filtrage du VCF|Etape-09-Filtrage-VCF]]
