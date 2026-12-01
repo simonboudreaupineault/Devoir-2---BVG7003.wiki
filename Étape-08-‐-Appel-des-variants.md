@@ -21,9 +21,6 @@ Comparer, position par position, les lectures alignées au génome de référenc
 2. **`bcftools call -m -v`** choisit le génotype le plus probable (`-m` : modèle multiallélique, le modèle recommandé) et ne garde que les sites variables (`-v`).
 3. **`bcftools index`** indexe le VCF et **`bcftools stats`** compte les variants par type et par échantillon.
 
-## Format du VCF
-Chaque ligne est un variant : chromosome, position, allèle de référence (REF), allèle alternatif (ALT), qualité (QUAL), informations sur le site (INFO, dont DP4 : nombre de lectures de référence et alternatives sur chaque brin), puis une colonne par échantillon avec son génotype (GT : `0/0` référence, `0/1` hétérozygote, `1/1` alternatif, `./.` manquant).
-
 ## Résultat sur le jeu test
 5 881 variants : 4 819 SNP et 1 062 indels. Ce VCF n'est pas filtré : il contient beaucoup de faux positifs, retirés à l'étape 9.
 
