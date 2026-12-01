@@ -2,8 +2,8 @@
 
 Filtrer les alignements peu fiables, pour que l'appel de variants ne soit pas faussé par des lectures mal placées.
 
-**Outils :** samtools view, samtools index, samtools flagstat, MultiQC
-**Entrée :** `results/06_bwa/<ECHANTILLON>.bam`
+**Outils :** samtools view, samtools index, samtools flagstat, MultiQC\
+**Entrée :** `results/06_bwa/<ECHANTILLON>.bam`\
 **Sorties :**
 - `results/07_filtre/<ECHANTILLON>.bam` et son index `.bam.bai`
 - `results/07_filtre/multiqc_filtre.html`

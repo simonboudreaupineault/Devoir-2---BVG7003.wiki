@@ -41,5 +41,4 @@ Ce faible nombre s'explique par le jeu de données test, pas par le pipeline : i
 | Symptôme | Cause et solution |
 |---|---|
 | 0 variant après filtrage | Profondeur de séquençage insuffisante ou filtres trop stricts. Lire `resume.txt`, puis assouplir `VCF_QUAL`, `MIN_ALT_READS` ou `MAX_MISSING`. |
-| `KEEP_INDELS doit valoir oui ou non` | Valeur invalide passée à `KEEP_INDELS` ; le script s'arrête avant la première étape. |
 | Message dans `filter.log` | Ce fichier est vide quand tout se passe bien. Sinon, il contient l'erreur de bcftools (souvent une expression de filtre invalide après modification d'un paramètre). |

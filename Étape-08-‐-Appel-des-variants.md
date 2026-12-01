@@ -4,15 +4,12 @@ Cette étape permet de comparer, position par position, les lectures alignées a
 
 **Outils :** bcftools mpileup, bcftools call, bcftools stats, MultiQC\
 **Entrées :** BAM filtrés (`results/07_filtre/`) et génome de référence\
-**Sorties :**\
+**Sorties :**
 - `results/08_bcftools/variants.vcf.gz` et son index `.tbi`
 - `results/08_bcftools/bam_list.txt` (liste des BAM analysés)
 - `results/08_bcftools/multiqc_bcftools.html`
 
 **Journaux :** `logs/08_bcftools/` (`mpileup.log`, `call.log`, `variants.stats`)
-
-## Rôle
-Comparer, position par position, les lectures alignées au génome de référence pour trouver les sites où au moins un échantillon diffère (SNP et indels), et attribuer un génotype à chaque échantillon.
 
 ## Actions
 1. **`bcftools mpileup`** examine toutes les positions couvertes par les lectures et calcule, pour chaque échantillon, la vraisemblance de chaque génotype possible.

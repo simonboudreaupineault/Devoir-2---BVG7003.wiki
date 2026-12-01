@@ -12,11 +12,10 @@ Dans un FASTQ, la qualité de chaque base est écrite sous forme d'un caractère
 3. **Retrait des lectures vides** (`-L 1`). Après retrait du barcode, certaines lectures n'ont plus aucune base ; seqtk les écrirait au format FASTA, ce qui ferait planter FastQC.
 
 ## Résultat sur le jeu test
-`encodage.log` : `FC20150701_1 : qualités en Phred+64`. 39 lectures vides ont été retirées.
+`encodage.log` : `FC20150701_1 : Phred+64`. 39 lectures vides ont été retirées.
 
 ## Erreurs possibles
 | Symptôme | Cause et solution |
 |---|---|
-| `Le module Python numpy est introuvable` | Environnement conda non activé. |
 | Encodage détecté incorrect | Un fichier Phred+33 dont toutes les bases ont une qualité de 31 ou plus serait pris pour du Phred+64. C'est très rare sur 100 000 lectures. Vérifier `encodage.log` et les graphiques de qualité de l'étape 3. |
 | Fichier d'échantillon vide | Aucune lecture attribuée par sabre à cet échantillon ; voir l'étape 1. |

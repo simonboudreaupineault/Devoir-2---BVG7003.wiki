@@ -4,13 +4,8 @@ Retirer de chaque lecture ce qui ne vient pas du génome (adaptateur) et les bas
 
 - **Outil :** cutadapt
 - **Entrée :** `results/02_phred33/<ECHANTILLON>.fq`
-***
-
-- **Sorties :**
-- `results/04_cutadapt/<ECHANTILLON>.fq` (lectures nettoyées)
-- `results/04_cutadapt/rejetes/` (échantillons retirés, s'il y en a)
-
-**Journaux :** `logs/04_cutadapt/`
+- **Sortie :** `results/04_cutadapt/<ECHANTILLON>.fq` (lectures nettoyées)
+- **Journaux :** `logs/04_cutadapt/`
 
 ## Actions et seuils
 Commande : `cutadapt -a AGATCGGAA -q 20 -m 50`
@@ -22,11 +17,7 @@ Commande : `cutadapt -a AGATCGGAA -q 20 -m 50`
 | `-m` | `MINLEN` | `50` | Les lectures de moins de 50 pb après nettoyage sont éliminées : trop courtes, elles s'aligneraient à plusieurs endroits du génome. |
 
 ## Journaux
-| Fichier | Contenu |
-|---|---|
-| `<ECHANTILLON>.log` | Rapport de cutadapt : lectures traitées, lectures avec adaptateur, lectures trop courtes, bases retirées |
-| `lectures_par_echantillon.tsv` | Nombre de lectures conservées par échantillon |
-| `echantillons_retires.txt` | Échantillons retirés (vide si aucun) |
+`<ECHANTILLON>.log` : rapport de cutadapt (lectures traitées, lectures avec adaptateur, lectures trop courtes, bases retirées). Ces rapports sont aussi regroupés dans `results/05_postqc/multiqc_postqc.html`.
 
 ## Résultat sur le jeu test
 | | Lectures |
@@ -36,11 +27,10 @@ Commande : `cutadapt -a AGATCGGAA -q 20 -m 50`
 | Trop courtes (< 50 pb) | 11 088 (10 %) |
 | Conservées | 97 201 (90 %) |
 
-Moyenne : 2 025 lectures par échantillon. Seuil de retrait : 202. Aucun échantillon retiré.
+Moyenne : 2 025 lectures conservées par échantillon.
 
 ## Avertissements possibles
 | Avertissement | Explication |
 |---|---|
 | `The adapter is preceded by 'G' extremely often. The provided adapter sequence could be incomplete at its 5' end.` | Apparaît pour chaque échantillon du jeu test. cutadapt signale que la base juste avant l'adaptateur est presque toujours la même, ce qui suggère que l'adaptateur réel est un peu plus long. L'adaptateur est quand même bien retiré (59 % des lectures). On peut l'ignorer, ou fournir une séquence plus longue avec `ADAP`. |
 | `One or more of your adapter sequences may be incomplete.` | Rappel du même avertissement, à la fin du rapport. |
-| Beaucoup d'échantillons dans `echantillons_retires.txt` | Séquençage très déséquilibré entre échantillons. Baisser `MIN_READS_FRAC` pour en garder plus (`MIN_READS_FRAC=0` désactive le retrait). |

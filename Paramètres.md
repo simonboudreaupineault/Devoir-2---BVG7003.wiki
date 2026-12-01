@@ -16,7 +16,7 @@ PLATFORM=ILLUMINA THREADS=8 VCF_QUAL=20 bash scripts/variant_calling.sh
 | Paramètre | Défaut | Description |
 |---|---|---|
 | `THREADS` | `4` | Nombre de fils d'exécution (bwa, samtools) |
-| `PLATFORM` | `IONTORRENT` | Technologie de séquençage ; change les valeurs par défaut de `MAPQ` et `KEEP_INDELS` |
+| `PLATFORM` | `IONTORRENT` | Technologie de séquençage, en majuscules (`IONTORRENT`, `ILLUMINA`, ...) ; change les valeurs par défaut de `MAPQ` et `KEEP_INDELS` |
 
 ## Nettoyage des lectures (étape 4)
 | Paramètre | Défaut | Description |
@@ -33,7 +33,7 @@ PLATFORM=ILLUMINA THREADS=8 VCF_QUAL=20 bash scripts/variant_calling.sh
 ## Filtrage du VCF (étape 9)
 | Paramètre | Défaut | Description |
 |---|---|---|
-| `KEEP_INDELS` | `non` (Ion Torrent), `oui` (autres) | Garder les indels (`oui` ou `non`) |
+| `KEEP_INDELS` | `non` (Ion Torrent), `oui` (autres) | Garder les indels : `oui` ; toute autre valeur garde seulement les SNP |
 | `VCF_QUAL` | `30` | Qualité minimale d'un variant |
 | `MIN_ALT_READS` | `2` | Nombre minimal de lectures portant l'allèle alternatif |
 | `MAX_MISSING` | `0.8` | Proportion maximale de génotypes manquants |

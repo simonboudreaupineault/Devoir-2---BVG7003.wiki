@@ -14,13 +14,13 @@ Les lectures de tous les échantillons sont séquencées ensemble. L'outil sabre
 - Les lectures sans barcode reconnu vont dans `unknown_<RUN>.fastq`.
 
 ## Installation de sabre
-sabre n'est pas disponible sur conda. S'il n'est pas dans le `PATH`, le script le télécharge depuis GitHub (version `039a55e`) dans `tools/sabre/` et le compile avec le compilateur et la zlib de l'environnement conda. Les journaux de cette opération sont dans `logs/00_sabre_build/`.
+sabre n'est pas disponible sur conda. S'il n'est pas dans le `PATH`, le script le télécharge depuis GitHub (version `039a55e`) dans `tools/sabre/` et le compile avec le compilateur et la zlib de l'environnement conda. Les journaux de cette opération sont dans `logs/00_sabre/`.
 
 ## Erreurs et avertissements possibles
 | Symptôme | Cause et solution |
 |---|---|
-| `Fichier de barcodes introuvable pour ...` | Le fichier de barcodes doit porter le même nom que le fichier brut, avec l'extension `.txt`. |
+| `ERREUR : fichier de barcodes introuvable : ...` | Le fichier de barcodes doit porter le même nom que le fichier brut, avec l'extension `.txt`. |
 | Échec de compilation (voir `logs/00_sabre/make.log`) | Environnement conda non activé (compilateur ou zlib manquant). Activer `devoir2` et relancer. |
 | Échec du téléchargement (voir `logs/00_sabre/clone.log`) | Pas d'accès à Internet ou `git` absent. |
 | Presque toutes les lectures dans `unknown_*.fastq` | Mauvais fichier de barcodes, ou barcodes qui ne sont pas au début des lectures. |
-| Un échantillon a très peu de lectures | Barcode erroné dans le fichier, ou échantillon peu séquencé ; il sera retiré à l'étape 4. |
+| Un échantillon a très peu de lectures | Barcode erroné dans le fichier, ou échantillon peu séquencé. Ses génotypes seront surtout manquants dans le VCF. |
