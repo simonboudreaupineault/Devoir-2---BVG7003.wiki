@@ -1,6 +1,6 @@
 # Étape 10 : annotation fonctionnelle (SnpEff)
 
-Cette étape vise à prédire l'effet de chaque variant sur les gènes : variant dans un intron, dans une région non traduite (UTR), synonyme, faux-sens, création d'un codon stop, région intergénique, etc.
+Cette étape prédit l'effet de chaque variant sur les gènes. Chaque effet reçoit un impact : `HIGH`, `MODERATE`, `LOW` ou `MODIFIER`.
 
 **Outils :** SnpEff, bcftools annotate, python3, MultiQC\
 **Entrée :** `results/09_filtre_vcf/variants_filtres.vcf.gz`\
@@ -14,32 +14,35 @@ Cette étape vise à prédire l'effet de chaque variant sur les gènes : variant
 
 ## Actions
 1. **Téléchargement de la base** de l'espèce (`SNPEFF_DB`, `Glycine_max` par défaut) dans `data/snpeff/`, seulement si elle est absente.
-2. **Correspondance des noms de chromosomes.** Le génome de référence nomme les chromosomes `Chr01` à `Chr20`, alors que la base SnpEff les nomme `1` à `20`. Le script associe chaque séquence du génome à celle de la base qui a :
-   - le même nom, ou le même nom sans le préfixe `chr` ni les zéros initiaux,
+2. **Correspondance des noms de chromosomes.** Le génome de référence et la base SnpEff ne nomment pas toujours les séquences de la même façon. Par exemple, le génome utilise `Chr01` à `Chr20`, alors que la base utilise `1` à `20`. Le script associe chaque séquence du génome à celle de la base qui a :
+   - le même nom, ou le même nom sans le préfixe `chr` ni les zéros initiaux ;
    - **et** exactement la même longueur, pour éviter d'associer deux séquences différentes.
 3. **Annotation.** Les chromosomes sont renommés vers les noms de la base, SnpEff annote les variants, puis les noms d'origine sont remis. Le VCF annoté utilise donc les mêmes noms que les autres VCF du pipeline.
 
-L'annotation est ajoutée dans le champ `INFO/ANN` du VCF, au format `allèle|effet|impact|gène|...`.
+L'annotation est ajoutée dans le champ `INFO/ANN` du VCF, au format `allèle|effet|impact|gène|...|changement nucléotidique|changement protéique`.
 
 ## Résultat sur le jeu test
-`chromosomes.log` : 20 chromosomes associés ; les 1 170 scaffolds n'ont pas de correspondance dans la base.
+Les 1 190 séquences du génome ont une correspondance dans la base SnpEff :
+- 20 chromosomes renommés (`Chr01` → `1`, …) ; `chromosomes.log` indique `Séquences renommées pour SnpEff : 20` ;
+- 1 170 scaffolds (`KZ...`) qui portent déjà le même nom dans la base.
 
-12 des 13 SNP sont annotés, tous d'impact `MODIFIER` :
-| Effet | Nombre |
-|---|---|
-| Intron | 4 |
-| UTR 3' | 4 |
-| En aval d'un gène | 2 |
-| UTR 5' | 1 |
-| Intergénique | 1 |
+Les 13 SNP filtrés sont tous annotés :
+| Effet | Impact | Nombre |
+|---|---|---|
+| Intron | MODIFIER | 4 |
+| UTR 3' | MODIFIER | 4 |
+| En aval d'un gène | MODIFIER | 2 |
+| UTR 5' | MODIFIER | 1 |
+| Intergénique | MODIFIER | 1 |
+| Faux-sens | MODERATE | 1 |
 
-Le 13e SNP est sur `scaffold_633`, absent de la base SnpEff : son annotation est `ERROR_CHROMOSOME_NOT_FOUND`.
+Le variant faux-sens est sur le scaffold `KZ847441`, dans le gène `GLYMA_U040800`. Il change une lysine en arginine dans la protéine (`p.Lys503Arg`). C'est le seul des 13 variants qui modifie une protéine.
 
 ## Avertissements et erreurs possibles
 | Message | Explication |
 |---|---|
-| `ERROR_CHROMOSOME_NOT_FOUND` dans le champ `ANN` | Le variant est sur une séquence absente de la base SnpEff (ici, un scaffold). Normal pour les scaffolds. Si tous les variants l'ont, les noms de chromosomes ne correspondent pas : lire `chromosomes.log`. |
-| `WARNING : No mitochondrion chromosome found`, `START codon errors`, `STOP codon warnings` (rapport SnpEff) | Vérifications internes de la base SnpEff. Elles concernent quelques transcrits de la base et ne sont pas des erreurs du pipeline. |
+| `ERROR_CHROMOSOME_NOT_FOUND` dans le champ `ANN` | Le variant est sur une séquence absente de la base SnpEff, ou dont le nom ne correspond pas. Si tous les variants l'ont, le génome et la base ne correspondent pas (mauvaise version du génome ou mauvaise base) : lire `chromosomes.log`. |
+| `WARNING : No mitochondrion chromosome found`, `START codon errors`, `STOP codon warnings` (dans `dump.log`) | Vérifications internes de la base SnpEff. Elles concernent quelques transcrits de la base et ne sont pas des erreurs du pipeline. |
 | Échec du téléchargement (`download.log`) | Pas d'accès à Internet, ou nom de base invalide. La liste des bases s'obtient avec `snpEff databases`. |
 | `java.lang.OutOfMemoryError` dans `snpeff.log` | Mémoire insuffisante pour SnpEff. Augmenter `SNPEFF_MEM` (ex. `SNPEFF_MEM=8g`). |
 | `Unable to locate a Java Runtime` | Environnement conda non activé. |
