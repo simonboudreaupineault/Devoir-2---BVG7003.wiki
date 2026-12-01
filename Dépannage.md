@@ -1,41 +1,44 @@
 # Dépannage
 
-## Trouver l'étape qui a échoué
-Le script s'arrête à la première erreur et affiche un message dans le terminal. Pour savoir où il s'est arrêté :
-1. Repérer le dernier dossier créé dans `logs/` : c'est l'étape en cours au moment de l'arrêt.
-2. Lire les journaux de ce dossier. Chaque outil y écrit ses messages, échantillon par échantillon.
-3. Consulter la page de l'étape dans ce wiki, section « Erreurs possibles ».
+En cas d'arrêt du pipeline, le message d'erreur en cause est affiché dans le journal global : `logs/pipeline.log`. Un exemple d'un journal complet de l'exécution sur le jeu de données test se trouve dans `exemples/pipeline.log`.
 
-```bash
-ls -t logs/ | head -1          # dernière étape lancée
-ls -t logs/<etape>/ | head -3  # journaux les plus récents de cette étape
+## Trouver l'étape qui a échoué
+Le script s'arrête à la première erreur. Pour savoir où et pourquoi :
+1. **Lire la fin de `logs/pipeline.log`.** La dernière ligne `Étape N` indique l'étape en cours au moment de l'arrêt, et la ligne `ERREUR` qui suit donne le message.
+2. **Lire les journaux détaillés de cette étape** dans `logs/NN_etape/`. Chaque outil y écrit ses messages, échantillon par échantillon pour la plupart des étapes.
+3. **Consulter la page de l'étape** dans ce wiki, section « Erreurs possibles ».
+
+Quand un outil échoue en cours d'étape, le message est :
 ```
+ERREUR : arrêt du pipeline (ligne N), voir les journaux de la dernière étape dans logs/
+```
+`N` est la ligne du script où la commande a échoué. Elle permet de savoir quel outil est en cause.
+
+| Étape | Journaux détaillés |
+|---|---|
+| sabre (installation) | `logs/00_sabre/` (`clone.log`, `make.log`) |
+| 0 | `logs/00_refgenome/` |
+| 1 | `logs/01_sabre/` |
+| 2 | `logs/02_phred33/` |
+| 3 | `logs/03_preqc/` |
+| 4 | `logs/04_cutadapt/` |
+| 5 | `logs/05_postqc/` |
+| 6 | `logs/06_bwa/` |
+| 7 | `logs/07_filtre/` |
+| 8 | `logs/08_bcftools/` |
+| 9 | `logs/09_filtre_vcf/` |
+| 10 | `logs/10_snpeff/` |
 
 ## Erreurs détectées au démarrage
-Ces vérifications ont lieu avant la première étape. Le script s'arrête avec un message clair.
+Ces vérifications ont lieu avant la première étape. Le script s'arrête avec un message clair, dans le terminal et dans `logs/pipeline.log`.
 
 | Message | Cause et solution |
 |---|---|
-| `Outil introuvable : ...` | L'environnement conda n'est pas activé : `conda activate devoir2`. |
-| `Le module Python numpy est introuvable` | Même cause. |
-| `KEEP_INDELS doit valoir oui ou non` | Valeur invalide pour `KEEP_INDELS`. |
-| `Aucun fichier fastq brut trouvé dans ...` | Aucun fichier `.fq`, `.fastq`, `.fq.gz` ou `.fastq.gz` dans `data/raw/`. |
-| `Fichier de barcodes introuvable pour ...` | Chaque fichier brut doit avoir un fichier de barcodes du même nom dans `data/barcode/` (ex. `run1.fq.gz` → `run1.txt`). |
-| `Aucun génome de référence ...` | `data/refgenome/` ne contient ni FASTA ni index BWA. |
-| `Plusieurs génomes de référence trouvés ...` | `data/refgenome/` doit contenir un seul génome. |
-
-## Erreurs pendant l'exécution
-| Étape | Symptôme | Page |
-|---|---|---|
-| 0 | `Erreur : la longueur totale ne correspond pas au .pac` | [Étape 0](Etape-00-Genome-de-reference) |
-| 1 | Échec de compilation de sabre, presque toutes les lectures non attribuées | [Étape 1](Etape-01-Demultiplexage) |
-| 3, 5 | `Unable to locate a Java Runtime` | [Étapes 3 et 5](Etapes-03-05-Controle-qualite) |
-| 4 | Avertissement de cutadapt sur l'adaptateur, échantillons retirés | [Étape 4](Etape-04-Cutadapt) |
-| 6 | `Index BWA incomplet`, faible taux d'alignement | [Étape 6](Etape-06-Alignement) |
-| 7 | BAM filtrés presque vides | [Étape 7](Etape-07-Filtrage-alignements) |
-| 8 | Aucun BAM à analyser | [Étape 8](Etape-08-Appel-variants) |
-| 9 | 0 variant après filtrage | [Étape 9](Etape-09-Filtrage-VCF) |
-| 10 | `ERROR_CHROMOSOME_NOT_FOUND`, manque de mémoire | [Étape 10](Etape-10-Annotation-SnpEff) |
+| `ERREUR : outil introuvable : ...` | L'environnement conda n'est pas activé : `conda activate devoir2`. |
+| `ERREUR : aucun fichier fastq brut dans ...` | Aucun fichier `.fq`, `.fastq`, `.fq.gz` ou `.fastq.gz` dans `data/raw/`. |
+| `ERREUR : fichier de barcodes introuvable : ...` | Chaque fichier brut doit avoir un fichier de barcodes du même nom dans `data/barcode/` (ex. `run1.fq.gz` → `run1.txt`). |
+| `ERREUR : aucun génome de référence (.fa, .fasta, .fna) dans ...` | `data/refgenome/` ne contient pas de génome FASTA. |
+| `ERREUR : plusieurs génomes de référence dans ..., un seul est attendu` | `data/refgenome/` doit contenir un seul fichier FASTA. |
 
 ## Relancer le pipeline
-Le pipeline peut être relancé autant de fois que nécessaire : chaque étape vide ses dossiers avant de commencer. Le génome indexé, sabre et la base SnpEff sont conservés, donc les exécutions suivantes sont plus rapides.
+Le pipeline peut être relancé autant de fois que nécessaire : chaque étape vide ses dossiers avant de commencer, et `logs/pipeline.log` est réécrit à chaque exécution. Le génome indexé, sabre et la base SnpEff sont conservés, donc les exécutions suivantes sont plus rapides.
