@@ -13,5 +13,5 @@
 - [[10. Annotation SnpEff|Étape 10 ‐ Annotation SnpEff]]
 
 **Référence**
-- [[Paramètres|Parametres]]
+- [[Paramètres|Paramètres]]
 - [[Dépannage|Dépannage]]
