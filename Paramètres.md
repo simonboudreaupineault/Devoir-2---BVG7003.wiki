@@ -1,6 +1,6 @@
 # Paramètres
 
-Tous les paramètres ont une valeur par défaut adaptée au jeu de données test. Pour en changer un, il suffit de le donner avant la commande, sans modifier le script :
+Tous les paramètres ont une valeur par défaut adaptée au jeu de données test. Pour en changer un, il suffit de le donner avant la commande, sans modifier le script. Par exemple :
 ```bash
 PLATFORM=ILLUMINA THREADS=8 VCF_QUAL=20 bash scripts/variant_calling.sh
 ```
