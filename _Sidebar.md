@@ -7,7 +7,7 @@
 - [[3 et 5. Contrôle de qualité|Étapes 03 et 05 ‐ Contrôle qualité]]
 - [[4. cutadapt|Étape 04 ‐ Cutadapt]]
 - [[6. Alignement|Étape 06 ‐ Alignement]]
-- [[7. Filtrage des alignements|Etape-07-Filtrage-alignements]]
+- [[7. Filtrage des alignements|Étape 07 ‐ Filtrage des alignements]]
 - [[8. Appel des variants|Etape-08-Appel-variants]]
 - [[9. Filtrage du VCF|Etape-09-Filtrage-VCF]]
 - [[10. Annotation SnpEff|Etape-10-Annotation-SnpEff]]
