@@ -12,7 +12,7 @@ Le génome de référence est nécessaire à l'alignement (étape 6), à l'appel
 2. **Index `.fai`** (`samtools faidx`). Il permet à bcftools d'accéder rapidement à une région du génome lors de l'appel de variants.
 3. **Index BWA** (`bwa index`). Il est requis pour l'alignement. S'il manque un seul des cinq fichiers, l'index complet est recréé.
 
-Si le dossier contient déjà le FASTA et tous ses index, comme le dossier `refgenome` fourni pour le cours, rien n'est recréé et l'étape ne prend qu'un instant. Sinon, `bwa index` prend environ 12 minutes pour le génome du soya (*Glycine max* v2.0, environ 1 Gb).
+Si le dossier contient déjà le FASTA et tous ses index, comme le dossier `refgenome` fourni pour le cours, rien n'est recréé et l'étape ne prend qu'un instant. Sinon, `bwa index` prend quelques minutes afin de recréer l'index.
 
 ## Journaux
 | Fichier | Contenu |
