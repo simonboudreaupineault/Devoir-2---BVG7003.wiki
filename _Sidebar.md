@@ -10,7 +10,7 @@
 - [[7. Filtrage des alignements|Étape 07 ‐ Filtrage des alignements]]
 - [[8. Appel des variants|Étape 08 ‐ Appel des variants]]
 - [[9. Filtrage du VCF|Étape 09 ‐ Filtrage du VCF]]
-- [[10. Annotation SnpEff|Etape-10-Annotation-SnpEff]]
+- [[10. Annotation SnpEff|Étape 10 ‐ Annotation SnpEff]]
 
 **Référence**
 - [[Paramètres|Parametres]]
