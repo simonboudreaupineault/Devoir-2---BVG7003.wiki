@@ -4,16 +4,19 @@ Ce wiki décrit, étape par étape, le fonctionnement du script `scripts/variant
 
 Pour l'installation et le lancement, voir le [README](https://github.com/simonboudreaupineault/Devoir-2---BVG7003#readme).
 
-## Pages
-- Étape 0 : [[Préparation du génome de référence|Etape-00-Genome-de-reference]]
-- Étape 1 : [[Démultiplexage (sabre)|Etape-01-Demultiplexage]]
-- Étape 2 : [[Conversion en Phred+33 (seqtk)|Etape-02-Conversion-Phred33]]
-- Étapes 3 et 5 : [[Contrôle de qualité (FastQC, MultiQC)|Etapes-03-05-Controle-qualite]]
-- Étape 4 : [[Nettoyage des lectures (cutadapt)|Etape-04-Cutadapt]]
-- Étape 6 : [[Alignement (BWA)|Etape-06-Alignement]]
-- Étape 7 : [[Filtrage des alignements (samtools)|Etape-07-Filtrage-alignements]]
-- Étape 8 : [[Appel des variants (bcftools)|Etape-08-Appel-variants]]
-- Étape 9 : [[Filtrage du VCF (bcftools)|Etape-09-Filtrage-VCF]]
-- Étape 10 : [[Annotation fonctionnelle (SnpEff)|Etape-10-Annotation-SnpEff]]
-- [[Paramètres|Parametres]]
-- [[Dépannage|Depannage]]
+**Étapes**
+- [[0. Génome de référence|Étape 00 ‐ Génome de référence]]
+- [[1. Démultiplexage|Étape 01 ‐ Démultiplexage]]
+- [[2. Phred+33|Étape 02 ‐ Conversion Phred33]]
+- [[3 et 5. Contrôle de qualité|Étapes 03 et 05 ‐ Contrôle qualité]]
+- [[4. cutadapt|Étape 04 ‐ Cutadapt]]
+- [[6. Alignement|Étape 06 ‐ Alignement]]
+- [[7. Filtrage des alignements|Étape 07 ‐ Filtrage des alignements]]
+- [[8. Appel des variants|Étape 08 ‐ Appel des variants]]
+- [[9. Filtrage du VCF|Étape 09 ‐ Filtrage du VCF]]
+- [[10. Annotation SnpEff|Étape 10 ‐ Annotation SnpEff]]
+
+**Référence**
+- [[Paramètres|Paramètres]]
+- [[Dépannage|Dépannage]]
+
