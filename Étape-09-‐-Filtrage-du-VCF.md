@@ -4,7 +4,7 @@ Cette étape permet de retirer du VCF brut les variants peu fiables (erreurs de 
 
 **Outils :** bcftools view, bcftools +fill-tags, bcftools stats, MultiQC\
 **Entrée :** `results/08_bcftools/variants.vcf.gz`\
-**Sorties :**\
+**Sorties :**
 - `results/09_filtre_vcf/variants_filtres.vcf.gz` et son index `.tbi`
 - `results/09_filtre_vcf/multiqc_filtre_vcf.html`
 
