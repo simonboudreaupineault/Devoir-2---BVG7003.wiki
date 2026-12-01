@@ -20,7 +20,7 @@ sabre n'est pas disponible sur conda. S'il n'est pas dans le `PATH`, le script l
 | Symptôme | Cause et solution |
 |---|---|
 | `Fichier de barcodes introuvable pour ...` | Le fichier de barcodes doit porter le même nom que le fichier brut, avec l'extension `.txt`. |
-| Échec de compilation (voir `logs/00_sabre_build/make.log`) | Environnement conda non activé (compilateur ou zlib manquant). Activer `devoir2` et relancer. |
-| Échec du téléchargement (voir `logs/00_sabre_build/clone.log`) | Pas d'accès à Internet ou `git` absent. |
+| Échec de compilation (voir `logs/00_sabre/make.log`) | Environnement conda non activé (compilateur ou zlib manquant). Activer `devoir2` et relancer. |
+| Échec du téléchargement (voir `logs/00_sabre/clone.log`) | Pas d'accès à Internet ou `git` absent. |
 | Presque toutes les lectures dans `unknown_*.fastq` | Mauvais fichier de barcodes, ou barcodes qui ne sont pas au début des lectures. |
 | Un échantillon a très peu de lectures | Barcode erroné dans le fichier, ou échantillon peu séquencé ; il sera retiré à l'étape 4. |
