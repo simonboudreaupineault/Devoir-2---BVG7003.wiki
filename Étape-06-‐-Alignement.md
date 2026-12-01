@@ -1,6 +1,6 @@
 # Étape 6 : alignement sur le génome de référence (BWA)
 
-Trouver, pour chaque lecture, sa position d'origine sur le génome de référence. C'est en comparant les lectures alignées au même endroit qu'on peut repérer les variants.
+Cette étape permet de trouver la position d'origine de chaque lectures sur le génome de référence. C'est en comparant les lectures alignées au même endroit qu'on peut repérer les variants.
 
 **Outils :** bwa mem, samtools sort, samtools index, samtools flagstat, MultiQC
 **Entrées :** `results/04_cutadapt/<ECHANTILLON>.fq` et le génome indexé (étape 0)
@@ -19,7 +19,7 @@ Trouver, pour chaque lecture, sa position d'origine sur le génome de référenc
 6. **`samtools flagstat`** compte les lectures alignées ; MultiQC regroupe ces statistiques.
 
 ## Résultat sur le jeu test
-94 786 alignements sur 97 422 (97 %). Un taux d'alignement aussi élevé indique que le génome de référence correspond bien à l'espèce séquencée.
+94 786 alignements sur 97 422 (97 %).
 
 ## Erreurs possibles
 | Symptôme | Cause et solution |
