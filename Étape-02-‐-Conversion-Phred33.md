@@ -1,9 +1,5 @@
 # Étape 2 : conversion des qualités en Phred+33
-Dans un FASTQ, la qualité de chaque base est écrite sous forme d'un caractère. Deux encodages existent :
-- **Phred+33** : l'encodage actuel, attendu par cutadapt, FastQC et BWA ;
-- **Phred+64** : l'ancien standard, utilisé par le jeu de données test.
-
-Pour être en mesure de bien filtrer les lectures de séquençage, il faut convertir les données en encodage Phred+33.
+Dans un FASTQ, la qualité de chaque base est écrite sous forme d'un caractère ASCII. Deux encodages existent, Phred+33 (l'encodage actuel) et Phred+64, l'ancien standard, utilisé par les données test. Pour être en mesure de bien filtrer les lectures de séquençage, il faut convertir les données en encodage Phred+33.
 
 - **Outils :** python3 (détection), seqtk
 - **Entrée :** FASTQ démultiplexés (`results/01_demultiplex/`)
