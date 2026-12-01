@@ -1,18 +1,18 @@
 # Étapes 3 et 5 : contrôle de qualité (FastQC, MultiQC)
 FastQC évalue la qualité de chaque échantillon : qualité des bases le long des lectures, contenu en GC, longueur des lectures, séquences surreprésentées et présence d'adaptateurs. MultiQC regroupe tous ces rapports en un seul fichier HTML, pour comparer les échantillons d'un coup d'œil.
 
-- **Outils :** FastQC, MultiQC
-- **Entrées :** étape 3, FASTQ convertis (`results/02_phred33/`) ; étape 5, FASTQ nettoyés (`results/04_cutadapt/`)
-- **Sorties :**
+Le contrôle est fait deux fois :
+- **avant** cutadapt (étape 3), pour voir ce qu'il faut nettoyer ;
+- **après** cutadapt (étape 5), pour vérifier que le nettoyage a fonctionné.
+
+**Outils :** FastQC, MultiQC\
+**Entrées :** étape 3, FASTQ convertis (`results/02_phred33/`) ; étape 5, FASTQ nettoyés (`results/04_cutadapt/`)\
+**Sorties :**
 - `results/03_preqc/multiqc_preqc.html` (avant nettoyage)
 - `results/05_postqc/multiqc_postqc.html` (après nettoyage, avec les statistiques de cutadapt)
 - un rapport FastQC (`*_fastqc.html`) par échantillon dans chaque dossier
 
 **Journaux :** `logs/03_preqc/` et `logs/05_postqc/` (un journal FastQC par échantillon, plus `multiqc.log`)
-
-Le contrôle est fait deux fois :
-- **avant** cutadapt (étape 3), pour voir ce qu'il faut nettoyer ;
-- **après** cutadapt (étape 5), pour vérifier que le nettoyage a fonctionné.
 
 ## Erreurs possibles
 | Symptôme | Cause et solution |
