@@ -17,5 +17,4 @@ Le génome de référence est nécessaire à l'alignement (étape 6), à l'appel
 |---|---|
 | `Aucun génome de référence (.fa, .fasta, .fna) ni index BWA (.pac) dans ...` | Le dossier `data/refgenome/` est vide ou mal nommé. Y copier le contenu du dossier `refgenome` du cours. |
 | `Plusieurs génomes de référence trouvés dans ...` | Le dossier contient plusieurs génomes. N'en garder qu'un. |
-| `Erreur : la longueur totale ne correspond pas au .pac` (dans `pac2fasta.log`) | Les fichiers `.pac`, `.ann` et `.amb` ne proviennent pas du même index, ou l'un d'eux est corrompu. Les recopier. |
 | `bwa index` interrompu | Manque de mémoire ou d'espace disque. Supprimer les fichiers d'index partiels (`.bwt`, `.sa`) et relancer. |
