@@ -1,6 +1,6 @@
 # Étape 10 : annotation fonctionnelle (SnpEff)
 
-Cette étape vise à prédire l'effet de chaque variant sur les gènes : variant dans un intron, dans une région non traduite (UTR), synonyme, faux-sens, création d'un codon stop, région intergénique, etc. Chaque effet reçoit un impact : `HIGH`, `MODERATE`, `LOW` ou `MODIFIER` (hors de la séquence codante).
+Cette étape vise à prédire l'effet de chaque variant sur les gènes : variant dans un intron, dans une région non traduite (UTR), synonyme, faux-sens, création d'un codon stop, région intergénique, etc.
 
 **Outils :** SnpEff, bcftools annotate, python3, MultiQC\
 **Entrée :** `results/09_filtre_vcf/variants_filtres.vcf.gz`\
