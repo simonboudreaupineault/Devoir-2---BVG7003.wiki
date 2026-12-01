@@ -37,7 +37,7 @@ PLATFORM=ILLUMINA THREADS=8 VCF_QUAL=20 bash scripts/variant_calling.sh
 | `VCF_QUAL` | `30` | Qualité minimale d'un variant |
 | `MIN_ALT_READS` | `2` | Nombre minimal de lectures portant l'allèle alternatif |
 | `MAX_MISSING` | `0.8` | Proportion maximale de génotypes manquants |
-| `MIN_MAF` | `0.01` | Fréquence minimale de l'allèle mineur |
+| `MIN_MAF` | `0` (désactivé) | Fréquence minimale de l'allèle mineur |
 
 ## Annotation (étape 10)
 | Paramètre | Défaut | Description |

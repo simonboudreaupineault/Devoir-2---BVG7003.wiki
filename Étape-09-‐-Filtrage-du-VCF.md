@@ -27,15 +27,21 @@ Les filtres sont appliqués en trois temps.
 | Critère | Paramètre | Défaut | Justification |
 |---|---|---|---|
 | Génotypes manquants | `MAX_MISSING` | `0.8` | Un variant génotypé chez moins de 20 % des échantillons est peu utile. |
-| Fréquence de l'allèle mineur | `MIN_MAF` | `0.01` | Retire les sites où l'allèle alternatif est presque absent. |
+| Fréquence de l'allèle mineur | `MIN_MAF` | `0` (désactivé) | Retire les sites dont l'allèle mineur est trop rare. Désactivé par défaut : voir ci-dessous. |
 
 ## Journaux
 `resume.txt` donne le nombre de variants avant et après filtrage, et les critères utilisés.
 
 ## Résultat sur le jeu test
-5 881 variants avant filtrage, **13 SNP** après.
+5 881 variants avant filtrage, **226 SNP** après. Le rapport transitions/transversions (Ts/Tv) passe à 2,37, une valeur typique de vrais SNP chez les plantes.
 
-Ce faible nombre s'explique par le jeu de données test, pas par le pipeline : il contient environ 2 000 lectures par échantillon, soit en moyenne environ une lecture par locus et par échantillon. La plupart des variants ne sont donc vus que chez quelques échantillons, avec une seule lecture, et ne passent pas les filtres de qualité, de lectures alternatives et de génotypes manquants. Avec `KEEP_INDELS=oui`, on obtient 13 SNP et 13 indels.
+La plupart des variants bruts sont retirés par le filtre de qualité : le jeu de données test contient environ 2 000 lectures par échantillon, soit en moyenne environ une lecture par locus et par échantillon. Beaucoup de variants ne sont vus que dans un seul échantillon, avec une seule lecture.
+
+**Génotypes des 226 SNP :** 5 596 × `1/1`, 12 × `0/0`, 38 × `0/1` (0,7 % d'hétérozygotes, attendu pour le soya, une espèce autogame) et 5 202 × `./.` (manquants).
+
+**Pourquoi le filtre MAF est désactivé.** 213 des 226 SNP sont `1/1` chez tous les échantillons génotypés : ce sont des différences fixes entre ces 48 lignées et la variété de référence (Williams 82). Leur fréquence de l'allèle mineur vaut 0. Avec `MIN_MAF=0.01`, il ne resterait que 13 SNP, les seuls polymorphes à l'intérieur de la population. Ces SNP fixes sont de vrais variants, mais ils sont inutiles pour une GWAS ou de la cartographie génétique dans cette population : utiliser `MIN_MAF=0.01` ou plus pour ces analyses.
+
+Avec `KEEP_INDELS=oui`, on obtient aussi 21 indels.
 
 ## Avertissements et erreurs possibles
 | Symptôme | Cause et solution |

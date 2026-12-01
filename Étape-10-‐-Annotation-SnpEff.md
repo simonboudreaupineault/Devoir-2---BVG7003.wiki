@@ -26,17 +26,20 @@ Les 1 190 séquences du génome ont une correspondance dans la base SnpEff :
 - 20 chromosomes renommés (`Chr01` → `1`, …) ; `chromosomes.log` indique `Séquences renommées pour SnpEff : 20` ;
 - 1 170 scaffolds (`KZ...`) qui portent déjà le même nom dans la base.
 
-Les 13 SNP filtrés sont tous annotés :
+Les 226 SNP filtrés sont tous annotés (effet principal de chaque variant) :
 | Effet | Impact | Nombre |
 |---|---|---|
-| Intron | MODIFIER | 4 |
+| En amont d'un gène | MODIFIER | 77 |
+| Intergénique | MODIFIER | 51 |
+| Intron | MODIFIER | 36 |
+| Faux-sens | MODERATE | 24 |
+| En aval d'un gène | MODIFIER | 23 |
+| UTR 5' | MODIFIER | 5 |
+| Synonyme | LOW | 5 |
 | UTR 3' | MODIFIER | 4 |
-| En aval d'un gène | MODIFIER | 2 |
-| UTR 5' | MODIFIER | 1 |
-| Intergénique | MODIFIER | 1 |
-| Faux-sens | MODERATE | 1 |
+| Site accepteur d'épissage | HIGH | 1 |
 
-Le variant faux-sens est sur le scaffold `KZ847441`, dans le gène `GLYMA_U040800`. Il change une lysine en arginine dans la protéine (`p.Lys503Arg`). C'est le seul des 13 variants qui modifie une protéine.
+Le seul variant d'impact `HIGH` est sur `Chr01` (position 44 609 161), dans un site d'épissage du gène `GLYMA_01G130600`. Ce même gène porte aussi 5 des 24 variants faux-sens. Les détails sont dans `results/10_snpeff/snpeff_resume.html`.
 
 ## Avertissements et erreurs possibles
 | Message | Explication |
